@@ -5,10 +5,10 @@
 #include <windows.h>
 using namespace std;
 
-bool check(wstring s) {
+bool check(string s) {
     if (s.empty()) return false;
-    for (wchar_t c : s) {
-        if (!((c >= L'А' && c <= L'я') || c == L'Ё' || c == L'ё'))
+    for (char c : s) {
+        if (!((c >= 'А' && c <= 'я') || c == 'Ё' || c == 'ё'))
             return false;
     }
     return true;
@@ -19,9 +19,9 @@ int main() {
     SetConsoleOutputCP(1251);
     setlocale(LC_ALL, "Russian");
 
-    wstring s;
+    string s;
     wcout << L"Введите строку: ";
-    getline(wcin, s);
+    getline(cin, s);
 
     if (check(s)) cout << "Только кириллица";
     else cout << "Есть другие символы";
