@@ -1,0 +1,62 @@
+1)
+
+#include <iostream>
+#include <string>
+#include <windows.h>
+using namespace std;
+
+bool check(wstring s) {
+    if (s.empty()) return false;
+    for (wchar_t c : s) {
+        if (!((c >= L'А' && c <= L'я') || c == L'Ё' || c == L'ё'))
+            return false;
+    }
+    return true;
+}
+
+int main() {
+    SetConsoleCP(1251);
+    SetConsoleOutputCP(1251);
+    setlocale(LC_ALL, "Russian");
+
+    wstring s;
+    wcout << L"Введите строку: ";
+    getline(wcin, s);
+
+    if (check(s)) cout << "Только кириллица";
+    else cout << "Есть другие символы";
+    return 0;
+}
+
+2)
+
+#include <iostream>
+#include <string>
+#include <windows.h>
+using namespace std;
+
+wstring shifr(wstring s, int k) {
+    wstring r = L"";
+    for (wchar_t c : s) {
+        if (c >= L'А' && c <= L'Я') r += L'А' + (c - L'А' + k + 32) % 32;
+        else if (c >= L'а' && c <= L'я') r += L'а' + (c - L'а' + k + 32) % 32;
+        else r += c;
+    }
+    return r;
+}
+
+int main() {
+    SetConsoleCP(1251);
+    SetConsoleOutputCP(1251);
+    setlocale(LC_ALL, "Russian");
+
+    wstring s;
+    int k;
+    wcout << L"Строка: "; getline(wcin, s);
+    wcout << L"Сдвиг: "; wcin >> k;
+
+    wstring z = shifr(s, k);
+    wcout << L"Зашифровано: " << z << endl;
+    wcout << L"Расшифровано: " << shifr(z, -k) << endl;
+}
+
