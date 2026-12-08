@@ -35,28 +35,34 @@ int main() {
 #include <windows.h>
 using namespace std;
 
-wstring shifr(wstring s, int k) {
-    wstring r = L"";
-    for (wchar_t c : s) {
-        if (c >= L'А' && c <= L'Я') r += L'А' + (c - L'А' + k + 32) % 32;
-        else if (c >= L'а' && c <= L'я') r += L'а' + (c - L'а' + k + 32) % 32;
-        else r += c;
-    }
-    return r;
-}
-
 int main() {
+    setlocale(LC_ALL, "Russian");
     SetConsoleCP(1251);
     SetConsoleOutputCP(1251);
-    setlocale(LC_ALL, "Russian");
 
-    wstring s;
+    string s;
     int k;
-    wcout << L"Строка: "; getline(wcin, s);
-    wcout << L"Сдвиг: "; wcin >> k;
+    cout << "Строка: ";
+    getline(cin, s);
+    cout << "Сдвиг: ";
+    cin >> k;
 
-    wstring z = shifr(s, k);
-    wcout << L"Зашифровано: " << z << endl;
-    wcout << L"Расшифровано: " << shifr(z, -k) << endl;
+    string z = s;
+    for (int i = 0; i < z.size(); i++) {
+        if (z[i] >= 'А' && z[i] <= 'Я')
+            z[i] = 'А' + (z[i] - 'А' + k + 32) % 32;
+        else if (z[i] >= 'а' && z[i] <= 'я')
+            z[i] = 'а' + (z[i] - 'а' + k + 32) % 32;
+    }
+    cout << "Зашифровано: " << z << endl;
+
+    for (int i = 0; i < z.size(); i++) {
+        if (z[i] >= 'А' && z[i] <= 'Я')
+            z[i] = 'А' + (z[i] - 'А' - k + 32) % 32;
+        else if (z[i] >= 'а' && z[i] <= 'я')
+            z[i] = 'а' + (z[i] - 'а' - k + 32) % 32;
+    }
+    cout << "Расшифровано: " << z << endl;
+
+    return 0;
 }
-
